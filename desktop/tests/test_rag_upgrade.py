@@ -188,6 +188,60 @@ def test_build_chat_messages_defaults_retrieval_query_to_message(monkeypatch):
     assert "=== Client question ===\nstandalone q" not in user_content
 
 
+def test_build_chat_messages_with_evidence_returns_messages_and_retrieved_data(monkeypatch):
+    monkeypatch.setattr(config.settings, "rag_level", "basic")
+
+    monkeypatch.setattr(
+        vectorstore,
+        "query_user_documents",
+        lambda *a, **k: [_canned_user_hit("uploaded document evidence")],
+    )
+    monkeypatch.setattr(
+        vectorstore,
+        "query_frameworks",
+        lambda *a, **k: [_canned_framework_hit("framework control evidence")],
+    )
+
+    messages, retrieved = rag.build_chat_messages_with_evidence(
+        "evidence-eng",
+        "Review the security controls",
+        [],
+    )
+
+    assert messages[-1]["role"] == "user"
+    assert "uploaded document evidence" in messages[-1]["content"]
+    assert "framework control evidence" in messages[-1]["content"]
+
+    assert retrieved["uploaded_documents"][0]["filename"] == "canned.txt"
+    assert retrieved["uploaded_documents"][0]["text"] == "uploaded document evidence"
+
+    assert retrieved["framework_controls"][0]["framework"] == "NIST_CSF"
+    assert retrieved["framework_controls"][0]["control_id"] == "PR.PS"
+    assert retrieved["framework_controls"][0]["text"] == "framework control evidence"
+
+
+def test_build_verification_messages_uses_answer_and_retrieved_evidence():
+    retrieved = {
+        "context": "MFA must be enabled for remote access.",
+        "uploaded_documents": [],
+        "framework_controls": [],
+    }
+
+    answer = "MFA must be enabled for all remote access."
+
+    messages = rag.build_verification_messages(answer, retrieved)
+
+    assert len(messages) == 2
+    assert messages[0]["role"] == "system"
+    assert "FORTIS EVIDENCE VERIFICATION" in messages[0]["content"]
+    assert "only against the supplied evidence" in messages[0]["content"]
+
+    assert messages[1]["role"] == "user"
+    assert answer in messages[1]["content"]
+    assert "MFA must be enabled for remote access." in messages[1]["content"]
+    assert "GENERATED ANSWER TO VERIFY" in messages[1]["content"]
+    
+
 # ---- Prompt-injection protection --------------------------------------------
 
 def test_build_chat_messages_includes_untrusted_document_protection(monkeypatch):

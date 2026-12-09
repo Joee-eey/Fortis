@@ -1,3 +1,5 @@
+import json
+import logging
 from typing import List, Dict, Optional
 
 from fastapi import APIRouter, HTTPException
@@ -13,6 +15,8 @@ from ..structured import FORMAT_INSTRUCTIONS, REPAIR_INSTRUCTIONS, detect_struct
 from .report import generate_report_result
 from engine import chat, chat_stream
 
+
+logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/chat", tags=["chat"])
 
 
@@ -119,14 +123,64 @@ async def chat_stream_endpoint(req: ChatRequest):
         async def generator():
             yield reply
         return StreamingResponse(generator(), media_type="text/plain")
-    messages = rag.build_chat_messages(req.engagement_id, req.message, req.history, role=role, retrieval_query=retrieval_query)
+    messages, retrieved = rag.build_chat_messages_with_evidence(
+        req.engagement_id,
+        req.message,
+        req.history,
+        role=role,
+        retrieval_query=retrieval_query,
+    )
 
     async def generator():
         acc = []
+
+        # Stream the original answer to the user.
         async for token in chat_stream(messages):
             acc.append(token)
             yield token
-        await _persist_turn(req.engagement_id, req.message, "".join(acc))
+
+        # Save only the original answer in chat history.
+        answer = "".join(acc)
+        await _persist_turn(req.engagement_id, req.message, answer)
+
+        # Verify the answer against the exact evidence used to generate it.
+        try:
+            verification_messages = rag.build_verification_messages(
+                answer,
+                retrieved,
+            )
+
+            verification_raw = await chat(
+                verification_messages,
+                json_mode=True,
+            )
+
+            verification = json.loads(verification_raw)
+
+            allowed_statuses = {
+                "supported",
+                "partially_supported",
+                "unsupported",
+            }
+
+            if (
+                not isinstance(verification, dict)
+                or verification.get("overall_status") not in allowed_statuses
+                or not isinstance(verification.get("claims"), list)
+                or not isinstance(verification.get("note"), str)
+            ):
+                raise ValueError("Invalid verification response")
+
+            # Send verification metadata separately from the original answer.
+            yield "\n\n[[FORTIS_VERIFICATION_JSON]]"
+            yield json.dumps(verification)
+
+        except Exception as exc:
+            # Log verification errors without interrupting the original answer.
+            logger.exception(
+                "AI answer-grounding verification failed: %s",
+                exc,
+            )
 
     return StreamingResponse(generator(), media_type="text/plain")
 

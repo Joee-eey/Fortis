@@ -313,35 +313,67 @@ def test_chat_endpoint_unknown_role_coerced(monkeypatch):
         assert captured_kwargs.get("role") is None
 
 
-def test_chat_stream_endpoint_role_reaches_build_chat_messages(monkeypatch):
+def test_chat_stream_endpoint_role_reaches_build_chat_messages_with_evidence(monkeypatch):
     from fastapi.testclient import TestClient
     from core.main import app as core_app
     from core.routers import chat as chat_router
-    
+
     captured_kwargs = {}
-    
-    original_build = chat_router.rag.build_chat_messages
-    
-    def capture_build(engagement_id, message, history=None, role=None, retrieval_query=None):
+
+    original_build = chat_router.rag.build_chat_messages_with_evidence
+
+    def capture_build(
+        engagement_id,
+        message,
+        history=None,
+        role=None,
+        retrieval_query=None,
+    ):
         captured_kwargs["role"] = role
-        return original_build(engagement_id, message, history, role=role)
-    
-    monkeypatch.setattr(chat_router.rag, "build_chat_messages", capture_build)
-    
+        return original_build(
+            engagement_id,
+            message,
+            history,
+            role=role,
+            retrieval_query=retrieval_query,
+        )
+
+    monkeypatch.setattr(
+        chat_router.rag,
+        "build_chat_messages_with_evidence",
+        capture_build,
+    )
+
     async def fake_chat_stream(messages):
         yield "stub"
-    
-    async def fake_chat(messages):
+
+    async def fake_chat(messages, json_mode=False):
+        if json_mode:
+            return (
+                '{"overall_status":"supported",'
+                '"claims":[],"note":"Test verification."}'
+            )
         return "stub reply"
-    
+
     monkeypatch.setattr("core.routers.chat.chat_stream", fake_chat_stream)
     monkeypatch.setattr("core.routers.chat.chat", fake_chat)
-    
+
     with TestClient(core_app) as client:
-        resp = client.post("/engagements", json={"client_name": "Test Co", "engagement_name": "Test Eng"})
+        resp = client.post(
+            "/engagements",
+            json={"client_name": "Test Co", "engagement_name": "Test Eng"},
+        )
         eng_id = resp.json()["id"]
+
+        resp = client.post(
+            "/chat/stream",
+            json={
+                "engagement_id": eng_id,
+                "message": "hello",
+                "role": "code",
+            },
+        )
         
-        resp = client.post("/chat/stream", json={"engagement_id": eng_id, "message": "hello", "role": "code"})
         assert resp.status_code == 200
         assert captured_kwargs.get("role") == "code"
 

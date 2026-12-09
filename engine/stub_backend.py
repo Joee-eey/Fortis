@@ -7,6 +7,7 @@ when a JSON-mode analysis call is detected. Never touches the network.
 """
 import asyncio
 import json
+from pyexpat.errors import messages
 from typing import List, Dict
 
 _FAKE_REPORT = {
@@ -40,6 +41,11 @@ def _looks_like_map_prompt(messages: List[Dict[str, str]]) -> bool:
 def _looks_like_reduce_prompt(messages: List[Dict[str, str]]) -> bool:
     system = messages[0].get("content", "") if messages else ""
     return "already reviewed a client's full document set" in system
+
+
+def _looks_like_verification_prompt(messages: List[Dict[str, str]]) -> bool:
+    system = messages[0].get("content", "") if messages else ""
+    return "FORTIS EVIDENCE VERIFICATION" in system
 
 
 def _last_user_text(messages: List[Dict[str, str]]) -> str:
@@ -87,6 +93,16 @@ async def chat(
     max_tokens: int | None = None,
 ) -> str:
     import json as _json
+
+    if _looks_like_verification_prompt(messages):
+        return _json.dumps({
+        "overall_status": "partially_supported",
+        "claims": [],
+        "note": (
+            "Offline stub mode: verification is simulated. "
+            "No real evidence analysis was performed."
+        ),
+    })
 
     if _looks_like_map_prompt(messages) or _looks_like_reduce_prompt(messages) or json_mode:
         return _json.dumps(_FAKE_REPORT)

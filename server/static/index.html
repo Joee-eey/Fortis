@@ -84,6 +84,14 @@ button:focus-visible, .eng-item:focus-visible, #input:focus-visible, select:focu
 .msg.user .bubble { background: rgba(91,143,196,.06); border: none; border-left: 2px solid var(--accent2); color: #b8c2cc; }
 .msg.assistant .bubble { background: var(--bg2); border: 1px solid var(--border); }
 .bubble { border-radius: 8px; padding: 12px 16px; line-height: 1.6; font-size: 15px; word-wrap: break-word; word-break: break-word; }
+.verification-panel { margin-top: 10px; padding: 12px 16px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg3); font-size: 13px; line-height: 1.5; }
+.verification-panel .verification-title { font-weight: 600; margin-bottom: 8px; }
+.verification-panel .verification-claim { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--border); }
+.verification-panel .verification-evidence { color: var(--muted); margin-top: 4px; white-space: pre-wrap; }
+.verification-status { font-weight: 600; }
+.verification-supported { color: var(--low); }
+.verification-partial { color: var(--med); }
+.verification-unsupported { color: var(--high); }
 .bubble pre { background: #0b0f14; border: 1px solid var(--border); border-radius: 6px; padding: 10px; overflow-x: auto; margin: 8px 0; font-size: 13px; font-family: var(--font-mono); }
 .mermaid-block { background: var(--bg3); border: 1px solid var(--border); border-radius: 8px; padding: 12px; margin: 10px 0; overflow-x: auto; }
 .mermaid-block svg { max-width: 100%; height: auto; }
@@ -581,6 +589,77 @@ function status(msg, isErr = false) {
   el.style.color = isErr ? 'var(--err)' : 'var(--muted)';
 }
 
+// Display the AI answer-grounding verification below the assistant's answer.
+function addVerificationPanel(bubble, verification) {
+
+  // Stop if the answer or verification data is missing or invalid.
+  if (!bubble || !verification || !Array.isArray(verification.claims)) return;
+
+  // Convert verification statuses into readable labels.
+  const statusLabels = {
+    supported: 'Supported',
+    partially_supported: 'Partially supported',
+    unsupported: 'Unsupported',
+  };
+
+  // Assign a CSS class to each verification status.
+  const statusClasses = {
+    supported: 'verification-supported',
+    partially_supported: 'verification-partial',
+    unsupported: 'verification-unsupported',
+  };
+
+  // Check that the overall verification status is valid.
+  const overall = verification.overall_status;
+  if (!statusLabels[overall]) return;
+
+  // Create the verification panel.
+  const panel = document.createElement('div');
+  panel.className = 'verification-panel';
+
+  // Display the overall verification result.
+  let html = `
+    <div class="verification-title">
+      AI Answer-Grounding Verification:
+      <span class="verification-status ${statusClasses[overall]}">
+        ${statusLabels[overall]}
+      </span>
+    </div>
+  `;
+
+  // Display each claim, its status and supporting evidence.
+  verification.claims.forEach((item) => {
+    if (!item || typeof item.claim !== 'string') return;
+
+    const claimStatus = statusLabels[item.status]
+      ? item.status
+      : 'unsupported';
+
+    const evidence = typeof item.evidence === 'string'
+      ? item.evidence
+      : 'No supporting evidence provided.';
+
+    html += `
+      <div class="verification-claim">
+        <strong>${esc(item.claim)}</strong>
+        <div class="verification-status ${statusClasses[claimStatus]}">
+          ${statusLabels[claimStatus]}
+        </div>
+        <div class="verification-evidence">${esc(evidence)}</div>
+      </div>
+    `;
+  });
+
+  // Display the verification explanation, if provided.
+  if (typeof verification.note === 'string' && verification.note) {
+    html += `<div class="verification-claim">${esc(verification.note)}</div>`;
+  }
+
+  // Add the completed panel below the assistant's answer.
+  panel.innerHTML = html;
+  bubble.parentElement.appendChild(panel);
+}
+
 async function send() {
   if (busy) return;
   if (!activeId) {
@@ -615,7 +694,11 @@ async function send() {
   if (looksLikeReportRequest(text)) startReportProgressPoll();
   status('Thinking…');
   const bubble = addMsg('assistant', '…');
-  let acc = '';
+  // Store the complete response received from the backend.
+  let rawStream = '';
+
+  // Marker used to separate the answer from verification metadata.
+  const verificationMarker = '\n\n[[FORTIS_VERIFICATION_JSON]]';
   const chat = $('chat');
 
   try {
@@ -627,22 +710,59 @@ async function send() {
     if (!resp.body) throw new Error('No response body');
     const reader = resp.body.getReader();
     const dec = new TextDecoder();
+    // Read the response as it arrives from the backend.
     while (true) {
       const { done, value } = await reader.read();
       if (done) break;
-      acc += dec.decode(value, { stream: true });
+
+      rawStream += dec.decode(value, { stream: true });
+
+      // Hide the verification marker and metadata during streaming.
+      const markerIndex = rawStream.indexOf(verificationMarker);
+
+      const visibleAnswer = markerIndex >= 0
+        ? rawStream.slice(0, markerIndex)
+        : rawStream.slice(0, Math.max(0, rawStream.length - verificationMarker.length + 1));
+
       if (bubble) {
-        bubble.innerHTML = renderMd(acc) + '<span style="opacity:.5">▍</span>';
+        bubble.innerHTML = renderMd(visibleAnswer) + '<span style="opacity:.5">▍</span>';
         enhanceMermaid(bubble);
+
         const nearBottom = chat.scrollHeight - chat.scrollTop - chat.clientHeight < 120;
         if (nearBottom) chat.scrollTop = chat.scrollHeight;
       }
     }
-    if (bubble) { bubble.innerHTML = renderMd(acc); enhanceMermaid(bubble); }
+    // Separate the original answer from the verification metadata.
+    let answerText = rawStream;
+    let verificationResult = null;
+
+    const markerIndex = rawStream.indexOf(verificationMarker);
+
+    if (markerIndex >= 0) {
+      answerText = rawStream.slice(0, markerIndex);
+
+      // Read the verification JSON sent after the marker.
+      const verificationJson = rawStream.slice(
+        markerIndex + verificationMarker.length
+      ).trim();
+
+      try {
+        verificationResult = JSON.parse(verificationJson);
+      } catch (e) {
+        // Ignore invalid verification data and keep the original answer.
+        verificationResult = null;
+      }
+    }
+
+    // Display only the original answer in the chat bubble.
+    if (bubble) { bubble.innerHTML = renderMd(answerText); enhanceMermaid(bubble); }
+
+    // Display verification separately below the answer.
+    if (verificationResult) { addVerificationPanel(bubble, verificationResult); }
     const nearBottom = chat.scrollHeight - chat.scrollTop - chat.clientHeight < 120;
     if (nearBottom) chat.scrollTop = chat.scrollHeight;
     history.push({ role: 'user', content: text });
-    history.push({ role: 'assistant', content: acc });
+    history.push({ role: 'assistant', content: answerText });
     if (history.length > 16) history = history.slice(-16);
     // report download links must leave the app shell (pywebview) instead of
     // navigating the window; open them in the system browser

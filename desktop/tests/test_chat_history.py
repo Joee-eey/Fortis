@@ -93,7 +93,16 @@ def test_stream_turn_is_persisted(client):
     hist = client.get(f"/chat/history/{eng['id']}")
     turns = hist.json()["turns"]
     assert [t["role"] for t in turns] == ["user", "assistant"]
-    assert "".join(t["content"] for t in turns if t["role"] == "assistant").strip() == resp.text.strip()
+    # Separate the original answer from the verification metadata.
+    answer_text = resp.text.split("\n\n[[FORTIS_VERIFICATION_JSON]]", 1)[0].strip()
+
+    # Chat history must contain only the original assistant answer.
+    saved_answer = "".join(
+        t["content"] for t in turns if t["role"] == "assistant"
+    ).strip()
+
+    assert saved_answer == answer_text
+    assert "[[FORTIS_VERIFICATION_JSON]]" not in saved_answer
 
 
 def test_history_is_scoped_per_engagement(client):
