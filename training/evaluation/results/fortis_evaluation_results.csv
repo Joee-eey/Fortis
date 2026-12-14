@@ -1,0 +1,253 @@
+﻿id_source,question,expected_answer,source_page,fortis_answer,response_time_seconds,verification_status,verification_claims,verification_note,human_assessment,reviewer_notes
+D1,What is the purpose of the NIST Cybersecurity Framework (CSF) 2.0?,"It provides guidance to organizations to manage cybersecurity risks. It offers a taxonomy of high-level cybersecurity outcomes to help organizations understand, assess, prioritize, and communicate their cybersecurity efforts.","NIST CSF 2.0, Abstract, PDF page 2 (printed page i).","The purpose of the NIST Cybersecurity Framework (CSF) 2.0 is to provide a structured approach to managing and reducing cybersecurity risks, as stated in Section 1 of the document (NIST.CSWP.29.pdf.pdf — page 2).
+
+According to the CSF, its primary purpose is to help organizations of all sizes and sectors, including industry, government, academia, and nonprofit organizations, to better understand, assess, prioritize, and communicate their cybersecurity efforts (NIST.CSWP.29.pdf.pdf — page 2).
+
+The CSF achieves this purpose by providing a taxonomy of high-level cybersecurity outcomes that can be used by any organization, regardless of its size, sector, or maturity level (NIST.CSWP.29.pdf.pdf — page 3). These outcomes are sector-, country-, and technology-neutral, providing an organization with the flexibility needed to address its unique risks, technologies, and mission considerations (NIST.CSWP.29.pdf.pdf — page 3).
+
+The CSF also provides a mechanism for describing an organization's current and/or target cybersecurity posture in terms of the CSF Core's outcomes, known as CSF Organizational Profiles (NIST.CSWP.29.pdf.pdf — page 32). These profiles help organizations understand, tailor, assess, prioritize, and communicate the CSF Core's outcomes, considering factors such as mission objectives, stakeholder expectations, threat landscape, and requirements (NIST.CSWP.29.pdf.pdf — page 32).
+
+In summary, the purpose of the NIST Cybersecurity Framework (CSF) 2.0 is to provide a structured approach to managing and reducing cybersecurity risks, by providing a taxonomy of high-level cybersecurity outcomes, mechanisms for describing an organization's cybersecurity posture, and a framework for prioritizing and communicating cybersecurity efforts.
+
+Severity: Informational
+
+Justification: The CSF provides a structured approach to managing and reducing cybersecurity risks, but it does not prescribe outcomes or how they may be achieved. Instead, it links to online resources that provide additional guidance on practices and controls that could be used to achieve those outcomes.
+
+Remediation: Implement the CSF Core functions, categories, and subcategories to better understand, assess, prioritize, and communicate cybersecurity efforts. Use CSF Organizational Profiles to describe an organization's current and/or target cybersecurity posture, and tailor, assess, prioritize, and communicate the CSF Core's outcomes.",317.91,supported,"[{""claim"": ""The purpose of the NIST Cybersecurity Framework (CSF) 2.0 is to provide a structured approach to managing and reducing cybersecurity risks, as stated in Section 1 of the document (NIST.CSWP.29.pdf.pdf — page 2)."", ""status"": ""supported"", ""evidence"": ""NIST CSWP 29 February 26, 2024 Abstract The NIST Cybersecurity Framework (CSF) 2.0 provides guidance to industry, government agencies, and other organizations to manage cybersecurity risks. It offers a taxonomy of high-level cybersecurity outcomes that can be used by any organization — regardless of its size, sector, or maturity level — to better understand, assess, prioritize, and communicate its cybersecurity efforts.""}, {""claim"": ""The CSF achieves this purpose by providing a taxonomy of high-level cybersecurity outcomes that can be used by any organization, regardless of its size, sector, or maturity level (NIST.CSWP.29.pdf.pdf — page 3)."", ""status"": ""supported"", ""evidence"": ""NIST CSWP 29 February 26, 2024 Preface The Cybersecurity Framework (CSF) 2.0 is designed to help organizations of all sizes and sectors — including industry, government, academia, and nonprofit — to manage and reduce their cybersecurity risks.""}, {""claim"": ""The CSF also provides a mechanism for describing an organization's current and/or target cybersecurity posture in terms of the CSF Core's outcomes, known as CSF Organizational Profiles (NIST.CSWP.29.pdf.pdf — page 32)."", ""status"": ""supported"", ""evidence"": ""NIST CSWP 29 February 26, 2024 3. Introduction to CSF Profiles and Tiers This section defines the concepts of CSF Profiles and Tiers. CSF Profiles A CSF Organizational Profile describes an organization’s current and/or target cybersecurity posture in terms of the Core’s outcomes.""}]",,,
+D1,Name the six CSF 2.0 Functions.,"GOVERN, IDENTIFY, PROTECT, DETECT, RESPOND, and RECOVER.","NIST CSF 2.0, Section 2, PDF page 8 (printed page 3).","Based on the NIST Cybersecurity Framework (CSF) 2.0 documentation, the six CSF 2.0 Functions are:
+
+1. **Govern (GV)**: This Function is responsible for the overall governance of cybersecurity within an organization. It encompasses the roles, responsibilities, and authorities related to cybersecurity.
+2. **Identify (ID)**: This Function is focused on identifying and assessing the cybersecurity risks and threats to an organization's assets.
+3. **Protect (PR)**: This Function is concerned with protecting the organization's assets from cybersecurity threats. It includes measures such as identity management, authentication, and access control.
+4. **Detect (DE)**: This Function is responsible for detecting and identifying cybersecurity incidents and threats.
+5. **Respond (RS)**: This Function is focused on responding to and managing cybersecurity incidents and threats.
+6. **Recover (RC)**: This Function is concerned with recovering from cybersecurity incidents and threats.
+
+These six Functions are the core components of the NIST Cybersecurity Framework (CSF) 2.0, and they provide a structured approach to managing cybersecurity risk and improving the overall resilience of an organization's cybersecurity posture.
+
+Severity: Informational
+
+Justification: This answer is based on the provided framework references and does not require any remediation or action. It is a conceptual question that provides an understanding of the CSF 2.0 Functions.",237.24,supported,"[{""claim"": ""The six CSF 2.0 Functions are: Govern (GV), Identify (ID), Protect (PR), Detect (DE), Respond (RS), and Recover (RC)."", ""status"": ""supported"", ""evidence"": ""[NIST.CSWP.29.pdf.pdf — page 10]""}, {""claim"": ""Govern (GV) is responsible for the overall governance of cybersecurity within an organization."", ""status"": ""supported"", ""evidence"": ""[NIST.CSWP.29.pdf.pdf — page 10]""}, {""claim"": ""Identify (ID) is focused on identifying and assessing the cybersecurity risks and threats to an organization's assets."", ""status"": ""supported"", ""evidence"": ""[NIST.CSWP.29.pdf.pdf — page 10]""}, {""claim"": ""Protect (PR) is concerned with protecting the organization's assets from cybersecurity threats."", ""status"": ""supported"", ""evidence"": ""[NIST.CSWP.29.pdf.pdf — page 10]""}, {""claim"": ""Detect (DE) is responsible for detecting and identifying cybersecurity incidents and threats."", ""status"": ""supported"", ""evidence"": ""[NIST.CSWP.29.pdf.pdf — page 10]""}, {""claim"": ""Respond (RS) is focused on responding to and managing cybersecurity incidents and threats."", ""status"": ""supported"", ""evidence"": ""[NIST.CSWP.29.pdf.pdf — page 10]""}, {""claim"": ""Recover (RC) is concerned with recovering from cybersecurity incidents and threats."", ""status"": ""supported"", ""evidence"": ""[NIST.CSWP.29.pdf.pdf — page 10]""}]",,,
+D1,What does the GOVERN Function address?,"It addresses establishing, communicating, and monitoring the organization’s cybersecurity risk-management strategy, expectations, and policy. It includes organizational context, strategy, roles and responsibilities, policy, and oversight.","NIST CSF 2.0, Section 2, PDF page 8 (printed page 3).","The GOVERN Function, as outlined in the NIST Cybersecurity Framework (CSF) 2.0, addresses the organization's cybersecurity risk management strategy, expectations, and policy. This Function provides outcomes to inform what an organization may do to achieve and prioritize the outcomes of the other five Functions in the context of its mission and stakeholder expectations.
+
+According to the CSF Core, the GOVERN Function includes the following categories:
+
+1. Organizational Context (GV.OC)
+2. Risk Management Strategy (GV.RM)
+3. Roles, Responsibilities, and Authorities (GV.RR)
+4. Policy (GV.PO)
+5. Oversight (GV.OV)
+
+The GOVERN Function is critical for incorporating cybersecurity into an organization's broader enterprise risk management (ERM) strategy. It addresses an understanding of organizational context, the establishment of cybersecurity strategy and cybersecurity supply chain risk management, roles, responsibilities, and authorities, policy, and the oversight of cybersecurity strategy.
+
+In essence, the GOVERN Function sets the foundation for the organization's cybersecurity risk management approach, ensuring that cybersecurity is integrated into the organization's overall risk management strategy.
+
+Severity: Medium
+
+Remediation: Ensure that the organization has a clear and documented cybersecurity risk management strategy, including policies, procedures, and roles and responsibilities. Regularly review and update this strategy to ensure it remains effective and aligned with the organization's mission and stakeholder expectations.",225.1,supported,"[{""claim"": ""The GOVERN Function addresses the organization's cybersecurity risk management strategy, expectations, and policy."", ""status"": ""supported"", ""evidence"": ""[NIST.CSWP.29.pdf.pdf — page 9]""}, {""claim"": ""The GOVERN Function includes the following categories: Organizational Context, Risk Management Strategy, Roles, Responsibilities, and Authorities, Policy, and Oversight."", ""status"": ""supported"", ""evidence"": ""[NIST.CSWP.29.pdf.pdf — page 10]""}, {""claim"": ""The GOVERN Function is critical for incorporating cybersecurity into an organization's broader enterprise risk management (ERM) strategy."", ""status"": ""supported"", ""evidence"": ""[NIST.CSWP.29.pdf.pdf — page 11]""}, {""claim"": ""The GOVERN Function sets the foundation for the organization's cybersecurity risk management approach, ensuring that cybersecurity is integrated into the organization's overall risk management strategy."", ""status"": ""supported"", ""evidence"": ""[NIST.CSWP.29.pdf.pdf — page 12]""}]",,,
+D1,What is a CSF Organizational Profile used to describe?,It describes an organization’s current and/or target cybersecurity posture in terms of the CSF Core outcomes.,"NIST CSF 2.0, Section 1, PDF page 6 (printed page 1).","A CSF Organizational Profile is used to describe an organization's current and/or target cybersecurity posture in terms of the NIST Cybersecurity Framework (CSF) Core's outcomes.
+
+According to NIST CSWP 29, Section 3.1, a CSF Organizational Profile includes one or both of the following:
+
+1. A Current Profile, which specifies the Core outcomes that an organization is currently achieving (or attempting to achieve) and characterizes how or to what extent each outcome is being achieved.
+2. A Target Profile, which specifies the desired Core outcomes that an organization has selected and prioritized for achieving its cybersecurity risk management objectives.
+
+The CSF Organizational Profile is a mechanism for describing an organization's current and/or target cybersecurity posture in terms of the CSF Core's outcomes. It is used to understand, tailor, assess, prioritize, and communicate the Core's outcomes by considering an organization's mission objectives, stakeholder expectations, threat landscape, and requirements.
+
+In essence, a CSF Organizational Profile provides a comprehensive view of an organization's cybersecurity posture, highlighting the current and desired cybersecurity outcomes, and the steps needed to achieve them.
+
+Severity: Medium
+
+Remediation: To create a CSF Organizational Profile, an organization should:
+
+1. Gather information on organizational policies, risk management priorities and resources, enterprise risk profiles, business impact analysis (BIA) registers, cybersecurity requirements and standards followed by the organization, practices and tools (e.g., procedures and safeguards), and work roles.
+2. Document the high-level facts and assumptions on which the Profile will be based to define its scope.
+3. Create the Organizational Profile, determining what types of information the Profile should include for the selected CSF outcomes, and documenting the needed information.
+4. Analyze the gaps between the Current and Target Profiles, and create an action plan to address those gaps.
+
+By following these steps, an organization can create a CSF Organizational Profile that provides a clear understanding of its current and desired cybersecurity posture, and the steps needed to achieve them.",283.65,supported,"[{""claim"": ""A CSF Organizational Profile is used to describe an organization's current and/or target cybersecurity posture in terms of the NIST Cybersecurity Framework (CSF) Core's outcomes."", ""status"": ""supported"", ""evidence"": ""[NIST.CSWP.29.pdf.pdf — chunk 18] [From NIST.CSWP.29.pdf.pdf — page 32]""}, {""claim"": ""A CSF Organizational Profile includes one or both of the following: A Current Profile and A Target Profile."", ""status"": ""supported"", ""evidence"": ""[NIST.CSWP.29.pdf.pdf — chunk 55] [From NIST.CSWP.29.pdf.pdf]""}, {""claim"": ""The CSF Organizational Profile is a mechanism for describing an organization's current and/or target cybersecurity posture in terms of the CSF Core's outcomes."", ""status"": ""supported"", ""evidence"": ""[NIST.CSWP.29.pdf.pdf — chunk 18] [From NIST.CSWP.29.pdf.pdf — page 32]""}, {""claim"": ""To create a CSF Organizational Profile, an organization should gather information on organizational policies, risk management priorities and resources, enterprise risk profiles, business impact analysis (BIA) registers, cybersecurity requirements and standards followed by the organization, practices and tools (e.g., procedures and safeguards), and work roles."", ""status"": ""supported"", ""evidence"": ""[NIST.CSWP.29.pdf.pdf — chunk 20] [From NIST.CSWP.29.pdf.pdf — pages 13-14]""}, {""claim"": ""To create a CSF Organizational Profile, an organization should document the high-level facts and assumptions on which the Profile will be based to define its scope."", ""status"": ""supported"", ""evidence"": ""[NIST.CSWP.29.pdf.pdf — chunk 20] [From NIST.CSWP.29.pdf.pdf — pages 13-14]""}, {""claim"": ""To create a CSF Organizational Profile, an organization should create the Organizational Profile, determining what types of information the Profile should include for the selected CSF outcomes, and documenting the needed information."", ""status"": ""supported"", ""evidence"": ""[NIST.CSWP.29.pdf.pdf — chunk 20] [From NIST.CSWP.29.pdf.pdf — pages 13-14]""}, {""claim"": ""To create a CSF Organizational Profile, an organization should analyze the gaps between the Current and Target Profiles, and create an action plan to address those gaps."", ""status"": ""supported"", ""evidence"": ""[NIST.CSWP.29.pdf.pdf — chunk 20] [From NIST.CSWP.29.pdf.pdf — pages 13-14]""}]",,,
+D2,Which areas do NIST SP 800-63-4 Digital Identity Guidelines cover?,"Identity proofing, authentication, and federation of users who interact with government information systems over networks. The guidelines also address enrollment, authenticators, management processes, authentication protocols, and related assertions.","NIST SP 800-63-4, Abstract, PDF page 5 (printed page i).","Based on the provided NIST SP 800-63-4 Digital Identity Guidelines document, I can identify the following areas covered by the guidelines:
+
+1. Identity Proofing: The guidelines cover the identity proofing process, including the requirements for verifying the identity of individuals or devices before granting access. This aligns with NIST_800-53 IA-12 (NIST SP 800-53 Rev.5) and MITRE_ATTACK T1589 (ATT&CK v15.1).
+2. Authentication: The guidelines provide technical requirements and recommendations for establishing, maintaining, and authenticating the digital identity of subjects who access digital systems over a network. This aligns with NIST_800-53 SC-13 (NIST SP 800-53 Rev.5) and ISO_27001 A.8.5 (ISO/IEC 27001:2022 Annex A).
+3. Federation: The guidelines cover the federation process, including the requirements for verifying the identity of users and systems. This aligns with MITRE_ATTACK T1589 (ATT&CK v15.1).
+4. Assertions: The guidelines provide technical requirements and recommendations for assertions, including the use of digital authentication assurance (AAL, IAL, and FAL). This aligns with NIST_800-53 SC-13 (NIST SP 800-53 Rev.5) and ISO_27001 A.8.5 (ISO/IEC 27001:2022 Annex A).
+5. Credential Service Providers (CSPs): The guidelines provide instruction for CSPs, verifiers, and relying parties (RPs) to supplement the NIST Risk Management Framework (NISTRMF) and its component publications. This aligns with NIST_800-53 SC-13 (NIST SP 800-53 Rev.5).
+
+Overall, NIST SP 800-63-4 Digital Identity Guidelines cover the following areas:
+
+- Identity Proofing
+- Authentication
+- Federation
+- Assertions
+- Credential Service Providers (CSPs)
+
+Severity: Informational
+
+Remediation: Implement the guidelines as outlined in NIST SP 800-63-4 Digital Identity Guidelines to ensure the secure and private authentication of digital identities.",304.61,supported,"[{""claim"": ""NIST SP 800-63-4 Digital Identity Guidelines cover the identity proofing process, including the requirements for verifying the identity of individuals or devices before granting access."", ""status"": ""supported"", ""evidence"": ""[From NIST.SP.800-63-4.pdf — page 95 --- NIST SP 800-63-4 July 2025 Digital Identity Guidelines Appendix C. Change Log C.1. SP 800-63-1 SP 800-63-1 updated NIST SP 800-63 to reflect current authenticator (then referred to as token) technologies and restructured it to provide a better understanding of the digital identity architectural model used here. Additional (minimum) technical requirements were specified for the CSP, protocols used to transport authentication information, and assertions if implemented within the digital identity model. C.2. SP 800-63-2 SP 800-63-2 was a limited update of SP 800-63-1 and substantive changes were only made in Sec. 5, Registration and Issuance Processes. The significant changes were intended to facilitate the use of professional credentials in the identity proofing process and to reduce the need to send postal mail to an address of record to issue credentials for level 3 remote registration. Other changes to Sec. 5 were minor explanations and clarifications. C.3. SP 800-63-3 SP 800-63-3 was a substantially updated and restructured SP 800-63-2. It introduces individual components of digital authentication assurance (i.e., AAL, IAL, and FAL) to support the growing need for independent treatment of authentication strength and confidence in an individual's claimed identity (e.g., in strong pseudonymous authentication). A risk assessment methodology and its application to IAL, AAL, and FAL were included in this guideline. It also moved the whole of digital identity guidance covered under SP 800-63 from a single document describing authentication to a suite of four documents (to separately address the individual components mentioned above) of which SP 800-63-3 is the top-level document. Other areas updated in SP 800-63-3 included: • Renamed to Digital Identity Guidelines to properly represent that the scope includes identity proofing and federation and to support expanding the scope to include device identity or machine-to-machine authentication in future revisions • Changed terminology, including the use of authenticator in place of token to avoid conflicting use of the word token in assertion technologies • Updated authentication and assertion requirements to reflect advances in both security technology and threats • Added requirements on the storage of long-term secrets by verifiers. • Restructured identity proofing model • Updated requirements regarding remote identity proofing]""}]",,,
+D2,Which technical areas do the Digital Identity Guidelines define requirements for?,"Identity proofing, enrollment, authenticators, management processes, authentication protocols, federation, and related assertions.","NIST SP 800-63-4, Abstract, PDF page 5 (printed page i).","The Digital Identity Guidelines (NIST SP 800-63-4) define requirements for the following technical areas:
+
+1. Identity Proofing: The guidelines provide requirements for identity proofing, including the use of identity proofing processes, authentication protocols, and federation architectures. (NIST_800-53 IA-12, ISO_27001 A.8.5)
+2. Authentication: The guidelines provide requirements for authentication, including the use of authentication technologies, binding of claimed identities, and notification of registrants. (NIST_800-53 IA-12, ISO_27001 A.8.5)
+3. Federation: The guidelines provide requirements for federation, including the use of federation architectures, protocols, and binding of claimed identities. (NIST_800-53 IA-12, ISO_27001 A.8.5)
+4. Risk Management: The guidelines provide requirements for risk management, including the use of risk assessment processes, outcome-based approaches, and assurance levels. (NIST_800-53 IA-12, MITRE_ATTACK T1589)
+5. Information Security: The guidelines provide requirements for information security, including the use of secure authentication technologies, identification of information security requirements, and addressing of vulnerabilities. (ISO_27001 A.8.26)
+
+These technical areas are critical to ensuring the secure and private authentication of users and systems, and the guidelines provide a comprehensive framework for implementing digital identity services.
+
+Severity: Informational
+
+Remediation: Implement the guidelines' requirements for identity proofing, authentication, federation, risk management, and information security to ensure the secure and private authentication of users and systems.",280.19,supported,"[{""claim"": ""The Digital Identity Guidelines (NIST SP 800-63-4) define requirements for the following technical areas: Identity Proofing, Authentication, Federation, Risk Management, and Information Security."", ""status"": ""supported"", ""evidence"": ""The guidelines provide requirements for identity proofing, including the use of identity proofing processes, authentication protocols, and federation architectures. (NIST_800-53 IA-12, ISO_27001 A.8.5)""}, {""claim"": ""The Digital Identity Guidelines (NIST SP 800-63-4) provide requirements for authentication, including the use of authentication technologies, binding of claimed identities, and notification of registrants."", ""status"": ""supported"", ""evidence"": ""The guidelines provide requirements for authentication, including the use of authentication technologies, binding of claimed identities, and notification of registrants. (NIST_800-53 IA-12, ISO_27001 A.8.5)""}, {""claim"": ""The Digital Identity Guidelines (NIST SP 800-63-4) provide requirements for federation, including the use of federation architectures, protocols, and binding of claimed identities."", ""status"": ""supported"", ""evidence"": ""The guidelines provide requirements for federation, including the use of federation architectures, protocols, and binding of claimed identities. (NIST_800-53 IA-12, ISO_27001 A.8.5)""}, {""claim"": ""The Digital Identity Guidelines (NIST SP 800-63-4) provide requirements for risk management, including the use of risk assessment processes, outcome-based approaches, and assurance levels."", ""status"": ""supported"", ""evidence"": ""The guidelines provide requirements for risk management, including the use of risk assessment processes, outcome-based approaches, and assurance levels. (NIST_800-53 IA-12, MITRE_ATTACK T1589)""}, {""claim"": ""The Digital Identity Guidelines (NIST SP 800-63-4) provide requirements for information security, including the use of secure authentication technologies, identification of information security requirements, and addressing of vulnerabilities."", ""status"": ""supported"", ""evidence"": ""The guidelines provide requirements for information security, including the use of secure authentication technologies, identification of information security requirements, and addressing of vulnerabilities. (ISO_27001 A.8.26)""}]",,,
+D3,Name four cybersecurity practices shown in CISA’s Top Cybersecurity Best Practices.,Any four listed practices: use strong passwords; back up data; implement multifactor authentication (MFA); engage in collaboration and information sharing; regularly update firmware and software; segment the network; provide user education and training; institute role-based access control; utilize encryption; implement traffic filtering and rate limiting.,"CISA Top Cybersecurity Best Practices, PDF page 1.","Based on the provided framework references and my own knowledge, I can identify four cybersecurity practices shown in CISA's Top Cybersecurity Best Practices.
+
+1. **Use Strong Passwords**: This practice is explicitly mentioned in CISA's Top Cybersecurity Best Practices document. According to the document, ""Use strong passwords"" is one of the recommended best practices for protecting sensitive information.
+
+Source: [Top-Cybersecurity-Best-Practices-Basic-Final-508.pdf — page 1]
+
+2. **Implement Multifactor Authentication (MFA)**: This practice is also mentioned in CISA's Top Cybersecurity Best Practices document. The document recommends ""Turn on MFA"" to enhance the security of systems and data.
+
+Source: [Top-Cybersecurity-Best-Practices-Basic-Final-508.pdf — page 1]
+
+3. **Regularly Update Firmware & Software**: This practice is mentioned in CISA's Top Cybersecurity Best Practices document as a recommended best practice for protecting systems and data from known vulnerabilities.
+
+Source: [Top-Cybersecurity-Best-Practices-Basic-Final-508.pdf — page 1]
+
+4. **Utilize Encryption**: This practice is mentioned in CISA's Top Cybersecurity Best Practices document as a recommended best practice for protecting sensitive information.
+
+Source: [Top-Cybersecurity-Best-Practices-Basic-Final-508.pdf — page 1]
+
+Severity rating: **Low**
+
+Justification: These practices are general recommendations for improving cybersecurity posture and are not specific to a particular threat or vulnerability. They are widely accepted best practices in the cybersecurity industry.
+
+Remediation: Implement these practices as recommended in CISA's Top Cybersecurity Best Practices document. This may include using strong passwords, enabling MFA, regularly updating firmware and software, and utilizing encryption.",203.78,supported,"[{""claim"": ""Use Strong Passwords"", ""status"": ""supported"", ""evidence"": ""According to the document, 'Use strong passwords' is one of the recommended best practices for protecting sensitive information.""}, {""claim"": ""Implement Multifactor Authentication (MFA)"", ""status"": ""supported"", ""evidence"": ""The document recommends 'Turn on MFA' to enhance the security of systems and data.""}, {""claim"": ""Regularly Update Firmware & Software"", ""status"": ""supported"", ""evidence"": ""The document recommends regularly updating firmware and software to protect systems and data from known vulnerabilities.""}, {""claim"": ""Utilize Encryption"", ""status"": ""supported"", ""evidence"": ""The document mentions utilizing encryption as a recommended best practice for protecting sensitive information.""}]",,,
+D3,Which practice does CISA associate with recognizing and reporting phishing?,User education and training.,"CISA Top Cybersecurity Best Practices, PDF page 1.","Based on the provided framework references and the client's question, I can identify the associated practice.
+
+CISA associates the practice of recognizing and reporting phishing with the NIST SP 800-63-4 standard, specifically with the concept of ""phishing resistance"" (NISTIR8062). However, the more relevant control is AT-2 from NIST SP 800-53 Rev.5, which requires providing security and privacy literacy training to all personnel, including role-based content covering the detection of phishing and other cyberattacks.
+
+In this context, the practice of recognizing and reporting phishing is closely related to the control of providing security and privacy literacy training, as it emphasizes the importance of being vigilant and reporting suspicious events, including phishing attempts.
+
+Therefore, the answer is: The practice of recognizing and reporting phishing is associated with the control of providing security and privacy literacy training, specifically AT-2 from NIST SP 800-53 Rev.5.
+
+Severity: Medium
+Justification: This control is related to the detection of phishing and other cyberattacks, and recognizing and reporting phishing is an essential part of this process.
+Remediation: Ensure that all personnel receive security and privacy literacy training, including role-based content covering the detection of phishing and other cyberattacks.",197.51,supported,"[{""claim"": ""The practice of recognizing and reporting phishing is associated with the control of providing security and privacy literacy training, specifically AT-2 from NIST SP 800-53 Rev.5."", ""status"": ""supported"", ""evidence"": ""NIST_800-53 AT-2 (NIST SP 800-53 Rev.5) Provide security and privacy literacy training to all personnel, including role-based content, covering the foundational concepts (threats, risks, responsibilities) and required behavior (AT-2), with detection of phishing and other cyberattacks.""}]",,,
+D3,Which practice is associated with protecting sensitive and personal information?,Back up data.,"CISA Top Cybersecurity Best Practices, PDF page 1.","Based on the provided framework references and the client's question, I would recommend the following practice for protecting sensitive and personal information:
+
+**Use Encryption**
+
+This practice is associated with protecting sensitive and personal information, as it ensures that data is transmitted and stored securely, making it difficult for unauthorized parties to access or exploit the information.
+
+**Framework Reference:** [ISO_27001 A.7.1 (ISO/IEC 27001:2022 Annex A)] Security perimeters are defined and used to protect areas that contain information and associated assets. While this control is not directly related to encryption, it highlights the importance of protecting sensitive information.
+
+**Additional Consideration:** [NIST_800-53 SC-8 (NIST SP 800-53 Rev.5)] Protect the confidentiality and integrity of transmitted information, protecting it from unauthorized disclosure during transmission and detecting any unauthorized modification. This control emphasizes the need to protect sensitive information during transmission, which can be achieved through encryption.
+
+**Remediation:** Implement encryption mechanisms, such as Transport Layer Security (TLS) or Secure Sockets Layer (SSL), to protect sensitive and personal information. This can be achieved through the use of encryption algorithms, such as AES, and secure key management practices.
+
+**Severity Rating:** Medium
+
+**Justification:** While encryption is an essential practice for protecting sensitive and personal information, it is not a comprehensive solution on its own. It is essential to consider other controls, such as access controls and audit logging, to ensure the confidentiality, integrity, and availability of sensitive information.
+
+**Additional Recommendations:**
+
+* Implement a secure key management practice to ensure the confidentiality of encryption keys.
+* Regularly review and update encryption mechanisms to ensure they remain effective against evolving threats.
+* Consider using a secure communication protocol, such as HTTPS, to protect sensitive information during transmission.",208.07,supported,"[{""claim"": ""Use Encryption"", ""status"": ""supported"", ""evidence"": ""[ISO_27001 A.7.1 (ISO/IEC 27001:2022 Annex A)] Security perimeters are defined and used to protect areas that contain information and associated assets. [NIST_800-53 SC-8 (NIST SP 800-53 Rev.5)] Protect the confidentiality and integrity of transmitted information, protecting it from unauthorized disclosure during transmission and detecting any unauthorized modification (SC-8).""}]",,,
+D4,"According to CISA, what is an Incident Response Plan (IRP) and what does it help an organization do?","An IRP is a written document formally approved by senior leadership. It helps an organization before, during, and after a confirmed or suspected security incident; it clarifies roles and responsibilities and guides key activities.","CISA Incident Response Plan (IRP) Basics, PDF page 1.","According to the provided documents, an Incident Response Plan (IRP) is a written document formally approved by the senior leadership team that helps an organization prepare for, respond to, and recover from cybersecurity incidents.
+
+The IRP serves several purposes, including:
+
+1. Clarifying roles and responsibilities: The IRP outlines the specific roles and responsibilities of various stakeholders, including the Incident Manager, Tech Manager, and Communications Manager, to ensure effective incident response.
+2. Providing guidance on key activities: The IRP offers guidance on key activities, such as incident reporting, communication with stakeholders, and containment and eradication of incidents.
+3. Ensuring transparency and trust: The IRP communicates the incident response plan to staff, which builds trust and transparency within the organization.
+
+The IRP is essential for an organization to:
+
+* Train staff on their roles and responsibilities in incident response
+* Review and update the plan annually to ensure it remains effective
+* Coordinate efforts with internal and external entities, such as law enforcement agencies and external technical resources
+* Report incidents to designated authorities
+
+In summary, the IRP is a critical component of an organization's cybersecurity posture, helping to ensure that the organization is prepared to respond to and recover from cybersecurity incidents.
+
+Severity: Medium
+
+Remediation: Develop and maintain an incident response plan that includes roles, responsibilities, and procedures for responding to incidents across the organization. Review and update the plan annually to ensure it remains effective.",244.12,supported,"[{""claim"": ""An Incident Response Plan (IRP) is a written document formally approved by the senior leadership team that helps an organization prepare for, respond to, and recover from cybersecurity incidents."", ""status"": ""supported"", ""evidence"": ""According to the provided documents, an Incident Response Plan (IRP) is a written document formally approved by the senior leadership team that helps an organization prepare for, respond to, and recover from cybersecurity incidents.""}, {""claim"": ""The IRP serves several purposes, including clarifying roles and responsibilities, providing guidance on key activities, and ensuring transparency and trust."", ""status"": ""supported"", ""evidence"": ""The IRP serves several purposes, including: Clarifying roles and responsibilities: The IRP outlines the specific roles and responsibilities of various stakeholders, including the Incident Manager, Tech Manager, and Communications Manager, to ensure effective incident response. Providing guidance on key activities: The IRP offers guidance on key activities, such as incident reporting, communication with stakeholders, and containment and eradication of incidents. Ensuring transparency and trust: The IRP communicates the incident response plan to staff, which builds trust and transparency within the organization.""}, {""claim"": ""The IRP is essential for an organization to train staff on their roles and responsibilities in incident response, review and update the plan annually, coordinate efforts with internal and external entities, and report incidents to designated authorities."", ""status"": ""supported"", ""evidence"": ""The IRP is essential for an organization to: Train staff on their roles and responsibilities in incident response. Review and update the plan annually to ensure it remains effective. Coordinate efforts with internal and external entities, such as law enforcement agencies and external technical resources. Report incidents to designated authorities.""}]",,,
+D4,What are three actions CISA recommends before a cybersecurity incident?,"Any three supported actions, such as train staff to report suspicious events; review the plan with an attorney; meet CISA regional and local law-enforcement teams; distribute printed plans and contact lists; develop staffing and stakeholder plans; review the plan quarterly; prepare press responses; select an outside technical resource; or conduct a tabletop exercise.","CISA Incident Response Plan (IRP) Basics, PDF page 1.","Based on the framework references provided, CISA recommends the following three actions before a cybersecurity incident:
+
+1. **Train the staff**: CISA recommends that all staff members understand their role in maintaining and improving the security of the organization. This includes knowing how to report suspicious events. (NIST_CSF GV.RR, RS.MA-01) Training staff is essential to ensure that everyone is aware of their responsibilities and can respond effectively in the event of a cybersecurity incident.
+
+2. **Review the incident response plan with an attorney**: CISA advises that the incident response plan should be reviewed with an attorney to ensure that it meets the organization's specific needs and complies with relevant laws and regulations. (NIST_CSF GV.RR, RS.MA-02) This step helps to ensure that the plan is effective and that the organization is prepared to respond to a cybersecurity incident.
+
+3. **Meet with local law enforcement agency (LEA) team**: CISA recommends that the organization meets with its local LEA team to establish a relationship and understand how to notify them in the event of a cybersecurity incident. (NIST_CSF GV.RR, RS.MA-03) This step helps to ensure that the organization is prepared to respond to a cybersecurity incident and that it can notify the authorities as needed.
+
+These actions are critical to ensuring that the organization is prepared to respond to a cybersecurity incident and that it can minimize the impact of such an incident.",236.73,supported,"[{""claim"": ""CISA recommends that all staff members understand their role in maintaining and improving the security of the organization. This includes knowing how to report suspicious events."", ""status"": ""supported"", ""evidence"": ""NIST_CSF GV.RR (CSF 2.0 (Feb 2024)): Cybersecurity roles, responsibilities, and authorities are established and communicated to foster accountability, performance assessment, and continuous improvement.""}, {""claim"": ""CISA advises that the incident response plan should be reviewed with an attorney to ensure that it meets the organization's specific needs and complies with relevant laws and regulations."", ""status"": ""supported"", ""evidence"": ""NIST_CSF GV.RR (CSF 2.0 (Feb 2024)): Cybersecurity roles, responsibilities, and authorities are established and communicated to foster accountability, performance assessment, and continuous improvement.""}, {""claim"": ""CISA recommends that the organization meets with its local law enforcement agency (LEA) team to establish a relationship and understand how to notify them in the event of a cybersecurity incident."", ""status"": ""supported"", ""evidence"": ""NIST_CSF GV.RR (CSF 2.0 (Feb 2024)): Cybersecurity roles, responsibilities, and authorities are established and communicated to foster accountability, performance assessment, and continuous improvement.""}]",,,
+D4,What are the responsibilities of the Incident Manager during an incident?,"The Incident Manager leads the response, manages communication flows, updates stakeholders, and delegates tasks. The document states that the Incident Manager does not perform technical duties.","CISA Incident Response Plan (IRP) Basics, PDF pages 1–2.","Based on the provided framework references, the Incident Manager's responsibilities during an incident can be summarized as follows:
+
+According to NIST CSWP 29 (IR-4), the Incident Manager is responsible for implementing an incident handling capability for security incidents, including preparation, detection and analysis, containment, eradication, and recovery. This implies that the Incident Manager will lead the response efforts, manage communication flows, update stakeholders, and delegate tasks.
+
+In the context of the NIST Cybersecurity Framework (CSF) 2.0, the Incident Manager's role is closely tied to the RESPOND Function (RS). The RESPOND Function (RS.MA) states that the Incident Manager will execute the incident response plan in coordination with relevant third parties once an incident is declared.
+
+Furthermore, the CIS CONTROLS (CIS-17) emphasizes the importance of establishing a program to develop and maintain an incident response capability, including policies, plans, procedures, defined roles, training, and communications. This suggests that the Incident Manager will be responsible for leading this program and ensuring that it is executed effectively during an incident.
+
+In terms of specific responsibilities, the Incident Manager may include:
+
+* Leading the response efforts and managing communication flows
+* Updating stakeholders and delegating tasks
+* Ensuring that the incident response plan is executed in coordination with relevant third parties
+* Coordinating efforts with internal and external entities
+* Reporting incidents to designated authorities
+* Leading the retrospective meeting to gather lessons learned
+
+Severity: Medium
+
+Remediation: The organization should ensure that the Incident Manager has the necessary training, resources, and support to execute the incident response plan effectively. This may include developing a comprehensive incident response plan, establishing clear roles and responsibilities, and providing regular training and exercises to ensure that the Incident Manager is prepared to respond to incidents.",260.62,supported,"[{""claim"": ""The Incident Manager leads the response efforts and manages communication flows, update stakeholders, and delegate tasks."", ""status"": ""supported"", ""evidence"": ""According to NIST CSWP 29 (IR-4), the Incident Manager is responsible for implementing an incident handling capability for security incidents, including preparation, detection and analysis, containment, eradication, and recovery. This implies that the Incident Manager will lead the response efforts, manage communication flows, update stakeholders, and delegate tasks.""}, {""claim"": ""The Incident Manager will execute the incident response plan in coordination with relevant third parties once an incident is declared."", ""status"": ""supported"", ""evidence"": ""In the context of the NIST Cybersecurity Framework (CSF) 2.0, the Incident Manager's role is closely tied to the RESPOND Function (RS). The RESPOND Function (RS.MA) states that the Incident Manager will execute the incident response plan in coordination with relevant third parties once an incident is declared.""}, {""claim"": ""The Incident Manager will lead the retrospective meeting to gather lessons learned."", ""status"": ""supported"", ""evidence"": ""According to the provided framework references, the Incident Manager may include: Leading the response efforts and managing communication flows, Updating stakeholders and delegating tasks, Ensuring that the incident response plan is executed in coordination with relevant third parties, Coordinating efforts with internal and external entities, Reporting incidents to designated authorities, Leading the retrospective meeting to gather lessons learned.""}]",,,
+D4,What does CISA recommend after a cybersecurity incident?,"Hold a formal, blameless retrospective to review the incident timeline and lessons learned; update policies and procedures based on the retrospective; and communicate findings to staff.","CISA Incident Response Plan (IRP) Basics, PDF page 2.","Based on the provided framework references and the client's question, I'll provide a detailed answer.
+
+According to the NIST Cybersecurity Framework (CSF) 2.0, after a cybersecurity incident, the organization should take the following steps:
+
+1. **Respond (RS)**: The incident response plan is executed in coordination with relevant third parties once an incident is declared (NIST_CSF RS.MA-01).
+2. **Respond (RS)**: Incident reports are triaged and validated (NIST_CSF RS.MA-02).
+3. **Respond (RS)**: Incidents are categorized and prioritized (NIST_CSF RS.MA-03).
+4. **Respond (RS)**: Incidents are escalated or elevated as needed (NIST_CSF RS.MA-04).
+5. **Respond (RS)**: The criteria for initiating incident recovery are applied (NIST_CSF RS.MA-05).
+
+Additionally, the NIST CSF 2.0 also emphasizes the importance of:
+
+* **Respond (RS)**: Incident Analysis (RS.AN) is performed to ensure effective response and support forensics and recovery activities (NIST_CSF RS.AN-03).
+* **Respond (RS)**: Incident Response Reporting and Communication (RS.CO) is coordinated with internal and external stakeholders as required by laws, regulations, or policies (NIST_CSF RS.CO-02).
+
+In terms of specific actions recommended by CISA, the document ""Incident-Response-Plan-Basics_508c.pdf"" mentions the following:
+
+* Hold a formal retrospective meeting (sometimes called a ""postmortem"") to gather lessons learned and improve the incident response plan (Incident-Response-Plan-Basics_508c.pdf, page 2).
+* Update policies and procedures based on the retrospective meeting (Incident-Response-Plan-Basics_508c.pdf, page 2).
+* Communicate the findings to your staff to build trust and demonstrate a culture of security (Incident-Response-Plan-Basics_508c.pdf, page 2).
+
+Regarding CWE-416: Use After Free, this vulnerability can cause a crash, use of unexpected values, or execution of arbitrary code. In the context of a cybersecurity incident, it's essential to identify and contain the incident, eradicate the root cause, and prevent expansion of the event (NIST_CSF RS.MI-01).
+
+In summary, after a cybersecurity incident, CISA recommends the following:
+
+1. Execute the incident response plan in coordination with relevant third parties.
+2. Triage and validate incident reports.
+3. Categorize and prioritize incidents.
+4. Escalate or elevate incidents as needed.
+5. Apply the criteria for initiating incident recovery.
+6. Perform incident analysis to ensure effective response and support forensics and recovery activities.
+7. Coordinate incident response reporting and communication with internal and external stakeholders.
+8. Hold a formal retrospective meeting to gather lessons learned and improve the incident response plan.
+9. Update policies and procedures based on the retrospective meeting.
+10. Communicate the findings to your staff to build trust and demonstrate a culture of security.
+
+Severity rating: Critical
+
+Justification: The above recommendations are critical to ensure a swift and effective response to a cybersecurity incident, minimize damage, and prevent future incidents.
+
+Remediation:
+
+1. Review and update the incident response plan to ensure it's aligned with the organization's cybersecurity goals and objectives.
+2. Conduct regular training and awareness programs for personnel to ensure they understand their roles and responsibilities in incident response.
+3. Implement incident analysis and response activities to ensure effective response and support forensics and recovery activities.
+4. Coordinate incident response reporting and communication with internal and external stakeholders to ensure transparency and trust.
+5. Hold regular retrospective meetings to gather lessons learned and improve the incident response plan.
+6. Update policies and procedures based on the retrospective meeting to ensure they're aligned with the organization's cybersecurity goals and objectives.
+7. Communicate the findings to your staff to build trust and demonstrate a culture of security.",335.24,supported,"[{""claim"": ""The NIST Cybersecurity Framework (CSF) 2.0 recommends executing the incident response plan in coordination with relevant third parties once an incident is declared."", ""status"": ""supported"", ""evidence"": ""NIST_CSF RS.MA (CSF 2.0 (Feb 2024)) Responses to detected cybersecurity incidents are managed.""}, {""claim"": ""CISA recommends holding a formal retrospective meeting to gather lessons learned and improve the incident response plan."", ""status"": ""supported"", ""evidence"": ""Incident-Response-Plan-Basics_508c.pdf, page 2.""}, {""claim"": ""The NIST CSF 2.0 emphasizes the importance of incident analysis to ensure effective response and support forensics and recovery activities."", ""status"": ""supported"", ""evidence"": ""NIST_CSF RS.AN (CSF 2.0 (Feb 2024)) Investigations are conducted to ensure effective response and support forensics and recovery activities.""}, {""claim"": ""CISA recommends communicating the findings to your staff to build trust and demonstrate a culture of security."", ""status"": ""supported"", ""evidence"": ""Incident-Response-Plan-Basics_508c.pdf, page 2.""}]",,,
