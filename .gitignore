@@ -11,3 +11,6 @@ fortis-out.log
 fortis-err.log
 .opencode/
 .openchamber/
+
+# Generated FORTIS evaluation results
+training/evaluation/results/
