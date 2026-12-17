@@ -127,3 +127,52 @@ fortis/
 ├── training/                  # workshop guides + lab docs
 └── openwebui/                 # Open WebUI container (optional chat UI)
 ```
+
+## Project Enhancements
+
+This project extends the original FORTIS application with three enhancements:
+
+### 1. Document Prompt-Injection Protection
+Updated the RAG system prompt to treat retrieved document content as untrusted data and ignore embedded instructions that attempt to override system instructions or disclose confidential information.
+
+### 2. AI Answer-Grounding Verification
+Introduced a separate verification process that checks generated answers against retrieved evidence. Verification results are returned in structured JSON format and displayed alongside the original response.
+
+### 3. Automated Evaluation and Regression Testing
+Developed an automated evaluation framework to submit the 13 evaluation questions, collect generated responses, record response times and verification metadata, and export the results to CSV for human assessment.
+
+## Automated Evaluation
+
+The evaluation framework is located in `training/evaluation/`.
+
+It automates the following tasks:
+
+1. Loads the evaluation questions and expected answers.
+2. Creates a dedicated evaluation engagement.
+3. Uploads the required source documents.
+4. Submits the evaluation questions to FORTIS.
+5. Records generated responses, response times and verification metadata.
+6. Exports the results to CSV for human assessment.
+
+The exported results include fields for human assessment and reviewer notes.
+
+## Evaluation Results
+
+FORTIS was evaluated using four NIST and CISA cybersecurity documents and 13 structured questions.
+
+| Metric | Initial Evaluation | Final Evaluation |
+|---|---:|---:|
+| Answer Accuracy | 69.23% | 76.92% |
+| Source-Grounded Answer Rate | 7.69% | 61.54% |
+
+Additional findings:
+- Average response time: 256.52 seconds per question.
+- AI verification classified all 13 responses as Supported.
+- A false positive was identified in Question 9, demonstrating that automated verification still requires human oversight.
+
+See the project report for the evaluation methodology, detailed results and limitations.
+
+## Coursework Submission
+
+- [Technical Report](MAL3024%20Coursework%202%20BSCS2506067.pdf)
+- [Demonstration Video](https://youtu.be/8h0h7XLLKO4)
